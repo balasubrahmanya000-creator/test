@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14212b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>RideLog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="login" class="login">
+  <h1>RideLog</h1>
+  <p>Enter your PIN to open your ride book.</p>
+  <input id="pin" type="password" inputmode="numeric" placeholder="PIN" autocomplete="current-password">
+  <button id="go" class="btn">Open</button>
+  <p id="loginErr" class="err"></p>
+</section>
+
+<main id="app" hidden>
+  <header class="top"><h1>RideLog</h1><span><button id="theme" class="link"></button> &nbsp; <button id="logout" class="link">Lock</button></span></header>
+
+  <section id="v-dash" class="view">
+    <div class="odo" aria-label="Total distance"><span id="odoNum"></span><small>km ridden</small></div>
+    <div class="stats">
+      <div><b id="sFuel">0</b><span>fuel spent</span></div>
+      <div><b id="sTotal">0</b><span>total spent</span></div>
+      <div><b id="sMil">0</b><span>avg km/l</span></div>
+      <div><b id="sCpk">0</b><span>cost per km</span></div>
+    </div>
+    <h2>Mileage, last 10 full-tank trips</h2>
+    <div id="chart" class="chart"></div>
+    <h2>Latest trips</h2>
+    <div id="latest" class="list"></div>
+  </section>
+
+  <section id="v-ins" class="view" hidden>
+    <h2>Insights</h2>
+    <select id="range"><option value="all">All time</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="year">This year</option></select>
+    <div class="stats" id="insStats"></div>
+    <h2>Mileage per trip</h2><div class="cbox"><canvas id="cMil"></canvas></div>
+    <h2>Monthly spend and distance</h2><div class="cbox"><canvas id="cMonth"></canvas></div>
+    <h2>Cost per km</h2><div class="cbox"><canvas id="cCpk"></canvas></div>
+    <h2>Where the money goes</h2><div class="cbox"><canvas id="cSplit"></canvas></div>
+  </section>
+
+  <section id="v-add" class="view" hidden>
+    <h2 id="formTitle">Add a trip</h2>
+    <form id="form">
+      <label>Date <input name="date" type="date" required></label>
+      <label>Trip name <input name="name" placeholder="e.g. Chennai to Pondicherry" required></label>
+      <div class="row">
+        <label>Start odometer <input name="start_odo" type="number" step="any" inputmode="decimal" required></label>
+        <label>End odometer <input name="end_odo" type="number" step="any" inputmode="decimal" required></label>
+      </div>
+      <div class="row">
+        <label>Fuel filled (litres) <input name="fuel_l" type="number" step="any" inputmode="decimal"></label>
+        <label>Price per litre <input name="price_l" type="number" step="any" inputmode="decimal"></label>
+      </div>
+      <label>Other expenses (toll, parking, food) <input name="other" type="number" step="any" inputmode="decimal"></label>
+      <label class="check"><input name="full_tank" type="checkbox"> Tank was filled to full (needed for mileage)</label>
+      <label>Notes <textarea name="notes" rows="2"></textarea></label>
+      <div class="preview" id="preview"></div>
+      <button class="btn" id="save">Save trip</button>
+      <button type="button" class="link" id="cancelEdit" hidden>Cancel edit</button>
+      <p id="formMsg" class="err"></p>
+    </form>
+  </section>
+
+  <section id="v-hist" class="view" hidden>
+    <h2>All trips</h2>
+    <div class="tools">
+      <input id="search" class="search" placeholder="Search trip name or notes">
+      <select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="mil">Best mileage</option><option value="cost">Highest cost</option></select>
+      <button class="btn" id="export" type="button">Export CSV</button>
+    </div>
+    <div id="all" class="list"></div>
+  </section>
+
+  <nav class="tabs">
+    <button data-v="dash" class="on">Dashboard</button>
+    <button data-v="ins">Insights</button>
+    <button data-v="add">Add trip</button>
+    <button data-v="hist">History</button>
+  </nav>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
